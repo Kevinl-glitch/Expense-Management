@@ -1,0 +1,317 @@
+.expense-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #0f1115 0%, #14161c 100%);
+  padding: 20px 24px;
+  border-radius: 18px;
+  margin-bottom: 10px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Animated gradient border on hover */
+.expense-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, 
+    #22c55e 0%, 
+    #10b981 25%,
+    #16a34a 50%,
+    #10b981 75%,
+    #22c55e 100%
+  );
+  background-size: 100% 200%;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  animation: gradientFlow 3s ease infinite;
+}
+
+@keyframes gradientFlow {
+  0%, 100% { background-position: 0% 0%; }
+  50% { background-position: 0% 100%; }
+}
+
+/* Radial glow effect */
+.expense-card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.08), transparent 60%);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+/* Shimmer effect overlay */
+.expense-card .shimmer {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.03),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.expense-card:hover {
+  background: linear-gradient(135deg, #171a21 0%, #1c1f28 100%);
+  border-color: rgba(34, 197, 94, 0.25);
+  transform: translateX(6px) translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4),
+              -6px 0 16px rgba(34, 197, 94, 0.15),
+              0 0 0 1px rgba(34, 197, 94, 0.1) inset;
+}
+
+.expense-card:hover::before {
+  opacity: 1;
+}
+
+.expense-card:hover::after {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.expense-card:hover .shimmer {
+  left: 100%;
+}
+
+.expense-card:active {
+  transform: translateX(3px) translateY(-1px) scale(0.98);
+  transition: all 0.15s ease;
+}
+
+.expense-left {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+.expense-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.3px;
+  transition: all 0.3s ease;
+  line-height: 1.3;
+}
+
+.expense-card:hover .expense-title {
+  color: #f9fafb;
+  letter-spacing: -0.2px;
+}
+
+.expense-category {
+  font-size: 13px;
+  color: #9ca3af;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.3s ease;
+  text-transform: capitalize;
+}
+
+.expense-category::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 0 0 currentColor;
+}
+
+.expense-card:hover .expense-category {
+  color: #d1d5db;
+}
+
+.expense-card:hover .expense-category::before {
+  opacity: 1;
+  box-shadow: 0 0 8px currentColor;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.expense-right {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  position: relative;
+  z-index: 1;
+  align-items: flex-end;
+}
+
+.expense-date {
+  font-size: 13px;
+  color: #9ca3af;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.expense-date::before {
+  content: '•';
+  opacity: 0.5;
+  font-size: 10px;
+}
+
+.expense-card:hover .expense-date {
+  color: #d1d5db;
+}
+
+.expense-amount {
+  font-size: 19px;
+  font-weight: 700;
+  color: #22c55e;
+  letter-spacing: -0.4px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  text-shadow: 0 0 20px rgba(34, 197, 94, 0);
+  position: relative;
+  font-variant-numeric: tabular-nums;
+}
+
+.expense-amount::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.expense-card:hover .expense-amount {
+  color: #4ade80;
+  text-shadow: 0 0 24px rgba(34, 197, 94, 0.4),
+               0 0 8px rgba(34, 197, 94, 0.2);
+  transform: scale(1.08);
+}
+
+.expense-card:hover .expense-amount::after {
+  opacity: 0.6;
+}
+
+/* Negative amounts (expenses) */
+.expense-amount.negative {
+  color: #ef4444;
+}
+
+.expense-card .expense-card::before {
+  background: linear-gradient(180deg, 
+    #ef4444 0%, 
+    #dc2626 25%,
+    #b91c1c 50%,
+    #dc2626 75%,
+    #ef4444 100%
+  );
+}
+
+.expense-card:hover .expense-amount.negative {
+  color: #f87171;
+  text-shadow: 0 0 24px rgba(239, 68, 68, 0.4),
+               0 0 8px rgba(239, 68, 68, 0.2);
+}
+
+.expense-amount.negative::before {
+  content: '−';
+  margin-right: 2px;
+}
+
+.expense-amount:not(.negative)::before {
+  content: '+';
+  margin-right: 2px;
+}
+
+/* Category-specific accent colors */
+.expense-card[data-category="food"] .expense-category::before {
+  background: #f59e0b;
+}
+
+.expense-card[data-category="transport"] .expense-category::before {
+  background: #3b82f6;
+}
+
+.expense-card[data-category="entertainment"] .expense-category::before {
+  background: #ec4899;
+}
+
+.expense-card[data-category="bills"] .expense-category::before {
+  background: #8b5cf6;
+}
+
+.expense-card[data-category="shopping"] .expense-category::before {
+  background: #14b8a6;
+}
+
+/* Enhanced entrance animation */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+.expense-card {
+  animation: slideInRight 0.5s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.expense-card:nth-child(1) { animation-delay: 0.05s; }
+.expense-card:nth-child(2) { animation-delay: 0.1s; }
+.expense-card:nth-child(3) { animation-delay: 0.15s; }
+.expense-card:nth-child(4) { animation-delay: 0.2s; }
+.expense-card:nth-child(5) { animation-delay: 0.25s; }
+.expense-card:nth-child(6) { animation-delay: 0.3s; }
+.expense-card:nth-child(7) { animation-delay: 0.35s; }
+.expense-card:nth-child(8) { animation-delay: 0.4s; }
+
+/* Responsive design */
+@media (max-width: 640px) {
+  .expense-card {
+    padding: 16px 18px;
+  }
+  
+  .expense-title {
+    font-size: 15px;
+  }
+  
+  .expense-amount {
+    font-size: 17px;
+  }
+}

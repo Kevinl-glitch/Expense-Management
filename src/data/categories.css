@@ -1,0 +1,459 @@
+/* =====================================================
+   CATEGORIES STYLES - Unified Theme
+   ===================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+:root {
+  /* Background System */
+  --bg-main: #0b0b10;
+  --bg-secondary: #05050a;
+  --bg-card: rgba(255, 255, 255, 0.06);
+  --bg-card-hover: rgba(255, 255, 255, 0.1);
+  
+  /* Border System */
+  --border-soft: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.28);
+  
+  /* Text System */
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  
+  /* Accent Colors */
+  --accent-primary: #7c4dff;
+  --accent-success: #00e676;
+  --accent-danger: #ff5252;
+  --accent-warning: #ffd740;
+  
+  /* Gradients */
+  --gradient-primary: rgba(124, 77, 255, 0.18);
+  --gradient-secondary: rgba(255, 82, 82, 0.15);
+  
+  /* Spacing & Effects */
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --transition: 0.35s ease;
+  
+  /* Shadows */
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* =====================================================
+   RESET
+   ===================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   LAYOUT
+   ===================================================== */
+
+.categories-wrapper {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 20%, var(--gradient-primary), transparent 40%),
+    radial-gradient(circle at 80% 10%, var(--gradient-secondary), transparent 45%),
+    linear-gradient(180deg, var(--bg-main), var(--bg-secondary));
+  font-family: "Inter", sans-serif;
+  color: var(--text-primary);
+  padding: 3rem 2.5rem;
+}
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+.categories-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3rem;
+  gap: 1.5rem;
+}
+
+.categories-header-left h1 {
+  font-size: 3.3rem;
+  font-weight: 800;
+}
+
+.categories-title {
+  font-size: 3.3rem;
+  font-weight: 800;
+  background: linear-gradient(
+    135deg,
+    var(--accent-primary),
+    var(--accent-danger),
+    var(--accent-warning)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.categories-subtitle {
+  color: var(--text-secondary);
+  margin-top: 0.4rem;
+  font-size: 1rem;
+}
+
+/* =====================================================
+   TOTAL BANNER
+   ===================================================== */
+
+.total-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  padding: 1.5rem 2rem;
+  border-radius: var(--radius-lg);
+  text-align: right;
+  transition: transform var(--transition), background var(--transition),
+              border-color var(--transition);
+}
+
+.total-banner:hover {
+  transform: translateY(-2px);
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+}
+
+.total-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.total-amount {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--accent-success);
+  margin-top: 0.3rem;
+}
+
+/* =====================================================
+   ADD CATEGORY
+   ===================================================== */
+
+.add-category {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.add-category input {
+  flex: 1;
+  padding: 1rem 1.3rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.add-category input:focus {
+  border-color: var(--accent-primary);
+  background: var(--bg-card-hover);
+  outline: none;
+}
+
+.add-category input::placeholder {
+  color: var(--text-secondary);
+}
+
+.add-category button {
+  padding: 1rem 1.6rem;
+  background: var(--accent-primary);
+  border: none;
+  border-radius: var(--radius-md);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.add-category button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.add-category button span {
+  margin-right: 0.3rem;
+}
+
+/* =====================================================
+   CATEGORIES GRID
+   ===================================================== */
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+/* =====================================================
+   CATEGORY CARD
+   ===================================================== */
+
+.category-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  transition: transform var(--transition), background var(--transition),
+              border-color var(--transition), box-shadow var(--transition);
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+/* =====================================================
+   CATEGORY HEADER
+   ===================================================== */
+
+.category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.category-info h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.expense-count {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 0.3rem;
+}
+
+/* =====================================================
+   CATEGORY HEADER RIGHT
+   ===================================================== */
+
+.category-header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.category-total {
+  font-weight: 700;
+  color: var(--accent-success);
+  font-size: 1.3rem;
+}
+
+.expand-toggle,
+.delete-category {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  padding: 0.5rem;
+  transition: color var(--transition), transform var(--transition);
+}
+
+.expand-toggle:hover,
+.delete-category:hover {
+  color: var(--text-primary);
+  transform: scale(1.1);
+}
+
+.delete-category {
+  color: var(--accent-danger);
+}
+
+.delete-category:hover {
+  color: var(--accent-danger);
+}
+
+/* =====================================================
+   EXPENSE FORM
+   ===================================================== */
+
+.expense-form {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.expense-form input {
+  flex: 1;
+  padding: 0.9rem 1.1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.expense-form input:focus {
+  border-color: var(--accent-success);
+  background: var(--bg-card-hover);
+  outline: none;
+}
+
+.expense-form input::placeholder {
+  color: var(--text-secondary);
+}
+
+.add-expense-btn {
+  padding: 0.9rem 1.3rem;
+  background: var(--accent-success);
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  cursor: pointer;
+  color: white;
+  font-family: inherit;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.add-expense-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* =====================================================
+   EXPENSE LIST
+   ===================================================== */
+
+.expense-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.no-expenses {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  padding: 1.5rem;
+}
+
+.expense-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.2rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-md);
+  transition: background var(--transition);
+}
+
+.expense-row:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.expense-title {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.expense-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.expense-amount {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.delete-expense {
+  background: none;
+  border: none;
+  color: var(--accent-danger);
+  cursor: pointer;
+  padding: 0.3rem;
+  transition: transform var(--transition);
+}
+
+.delete-expense:hover {
+  transform: scale(1.2);
+}
+
+/* =====================================================
+   FOCUS STATES
+   ===================================================== */
+
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 768px) {
+  .categories-wrapper {
+    padding: 2rem 1.5rem;
+  }
+  
+  .categories-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .categories-title {
+    font-size: 2.4rem;
+  }
+  
+  .total-banner {
+    width: 100%;
+  }
+  
+  .add-category {
+    flex-direction: column;
+  }
+  
+  .categories-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .expense-form {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .categories-wrapper {
+    padding: 1.5rem 1rem;
+  }
+  
+  .categories-title {
+    font-size: 2rem;
+  }
+  
+  .category-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+  
+  .category-header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
